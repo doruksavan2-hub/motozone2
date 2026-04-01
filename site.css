@@ -1,0 +1,156 @@
+:root {
+    --primary: #00d2ff;
+    --secondary: #3a7bd5;
+    --easy: #28a745;
+    --normal: #ffc107;
+    --hard: #dc3545;
+    --dark: #0f172a;
+    --neon-blue: #00f2ff;
+    --neon-green: #39ff14;
+    --neon-red: #ff003c;
+    --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: transparent;
+    color: white;
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s ease-in-out;
+}
+
+.sea-bg {
+    background-color: #006994;
+    background-image: url('https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.forest-bg {
+    background-color: #228b22;
+    background-image: url('https://images.pexels.com/photos/113338/pexels-photo-113338.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.space-bg {
+    /* Normal seviye: Deniz manzarası */
+    background-color: #006994;
+    background-image: url('https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.hell-bg {
+    background-color: #8b0000;
+    background-image: url('https://images.pexels.com/photos/2088203/pexels-photo-2088203.jpeg?auto=compress&cs=tinysrgb&w=1920');
+}
+
+.glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    /* Çok daha koyu ve belirgin */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.neon-btn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.neon-btn-green {
+    background: var(--easy);
+    box-shadow: 0 0 10px var(--easy);
+}
+
+.neon-btn-green:hover {
+    box-shadow: 0 0 20px var(--neon-green);
+    transform: scale(1.05);
+}
+
+.neon-btn-yellow {
+    background: var(--normal);
+    box-shadow: 0 0 10px var(--normal);
+}
+
+.neon-btn-yellow:hover {
+    box-shadow: 0 0 20px #fffb00;
+    transform: scale(1.05);
+}
+
+.neon-btn-red {
+    background: var(--hard);
+    box-shadow: 0 0 10px var(--hard);
+}
+
+.neon-btn-red:hover {
+    box-shadow: 0 0 20px var(--neon-red);
+    transform: scale(1.05);
+}
+
+.heartbeat {
+    animation: heartbeat 1s infinite alternate;
+}
+
+@keyframes heartbeat {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+.danger-blink {
+    animation: danger-blink 0.5s infinite;
+}
+
+@keyframes danger-blink {
+    0% {
+        background: transparent;
+    }
+
+    50% {
+        background: rgba(220, 53, 69, 0.3);
+    }
+
+    100% {
+        background: transparent;
+    }
+}
+
+#volume-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: white;
+    z-index: 1000;
+}
+
+.leaderboard-wood {
+    border: 15px solid #5d4037;
+    background: #8d6e63;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 50px #3e2723;
+}
