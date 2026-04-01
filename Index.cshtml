@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "Giriş";
+}
+
+<div class="d-flex flex-column align-items-center justify-content-center min-vh-100">
+    <h1 class="display-1 fw-bold mb-5 text-shadow" style="color: var(--neon-blue); text-shadow: 0 0 20px var(--primary);">EagleQuız</h1>
+
+    <div id="name-section" class="glass-card text-center mb-4" style="width: 400px;">
+        <h3 class="mb-4">Lütfen isminizi yazınız</h3>
+        <input type="text" id="userName" class="form-control form-control-lg mb-3 text-center bg-transparent text-white border-info" placeholder="İsim..." style="border-width: 2px;">
+        <button onclick="showDifficulty()" class="btn btn-info btn-lg w-100 fw-bold">Devam Et</button>
+    </div>
+
+    <div id="difficulty-section" class="d-none w-100" style="max-width: 900px;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card text-center p-5 neon-btn-green h-100 d-flex flex-column justify-content-center cursor-pointer" onclick="startGame('Kolay')">
+                    <h2 class="fw-bold">KOLAY</h2>
+                    <p>Sakin Orman<br>30 Saniye</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center p-5 neon-btn-yellow h-100 d-flex flex-column justify-content-center cursor-pointer" onclick="startGame('Normal')">
+                    <h2 class="fw-bold">NORMAL</h2>
+                    <p>Uzay Boşluğu<br>15 Saniye</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center p-5 neon-btn-red h-100 d-flex flex-column justify-content-center cursor-pointer" onclick="startGame('Zor')">
+                    <h2 class="fw-bold">ZOR</h2>
+                    <p>Cehennem<br>10 Saniye</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="leaderboard-wood mt-5 w-100" style="max-width: 650px;">
+        <h3 class="text-center mb-4"><i class="fas fa-trophy"></i> Liderlik Tablosu</h3>
+        <table class="table table-borderless text-white align-middle">
+            <thead>
+                <tr class="border-bottom border-secondary">
+                    <th>Sıra</th>
+                    <th>İsim</th>
+                    <th class="text-end">Puan</th>
+                    <th class="text-end">Sil</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <tr><td colspan="4" class="text-center p-4">Yükleniyor...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showDifficulty() {
+            const name = $('#userName').val();
+            if (!name) {
+                alert("Lütfen isminizi girin!");
+                return;
+            }
+            $('#name-section').fadeOut(300, function() {
+                $('#difficulty-section').removeClass('d-none').hide().fadeIn(300);
+            });
+        }
+
+        function startGame(difficulty) {
+            const name = $('#userName').val();
+            window.location.href = `/Quiz/Game?name=${encodeURIComponent(name)}&difficulty=${difficulty}`;
+        }
+
+        $(document).ready(function() {
+            setVideoBackground('sea');
+            loadLeaderboard();
+        });
+
+        function loadLeaderboard() {
+            $.get('/Home/GetLeaderboard', function(data) {
+                let html = '';
+                data.forEach((item, index) => {
+                    html += `<tr class="border-bottom border-light border-opacity-10">
+                        <td>${index + 1}</td>
+                        <td class="fw-bold text-info">${item.userName}</td>
+                        <td class="text-end fw-bold text-warning">${item.points}</td>
+                        <td class="text-end">
+                            <button onclick="deleteScore(${item.id})" class="btn btn-sm btn-danger rounded-circle shadow p-0" style="width:28px; height:28px;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+                });
+                if(data.length === 0) html = '<tr><td colspan="4" class="text-center">Henüz skor yok!</td></tr>';
+                $('#leaderboard-body').html(html);
+            });
+        }
+
+        function deleteScore(id) {
+            if(confirm("Bu skoru silmek istediğine emin misin?")) {
+                $.post('/Home/DeleteScore', { id: id }, function() {
+                    loadLeaderboard();
+                });
+            }
+        }
+    </script>
+}
